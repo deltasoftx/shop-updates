@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-16",
   "providers": {
     "gemini": {
@@ -29,21 +29,43 @@
       "driver": "openai_compat",
       "base_url": "https://openrouter.ai/api/v1",
       "image_format": "object",
-      "headers": ["X-Title: Delta Phone"],
+      "headers": [
+        "X-Title: Delta Phone"
+      ],
       "keys_url": "https://openrouter.ai/keys"
     }
   },
   "models": {
+    "groq_qwen": {
+      "provider": "groq",
+      "label": "Qwen 3.8 (Groq)",
+      "model": "qwen/qwen3.8-27b",
+      "vision": true,
+      "json_mode": true,
+      "rank": 10,
+      "timeout": 30,
+      "max_tokens": 4096,
+      "retry_with": "gemini_flash_lite",
+      "note": {
+        "ar": "سريع جداً",
+        "en": "Very fast",
+        "fr": "Très rapide"
+      }
+    },
     "gemini_flash": {
       "provider": "gemini",
       "label": "Gemini Flash",
       "model": "gemini-3.8-flash",
       "vision": true,
       "json_mode": true,
-      "rank": 10,
+      "rank": 20,
       "timeout": 45,
       "retry_with": "gemini_flash_lite",
-      "note": { "ar": "الأدق في قراءة الصور", "en": "Most accurate at reading images", "fr": "Le plus précis pour lire les images" }
+      "note": {
+        "ar": "الأدق في قراءة الصور",
+        "en": "Most accurate at reading images",
+        "fr": "Le plus précis pour lire les images"
+      }
     },
     "gemini_flash_lite": {
       "provider": "gemini",
@@ -51,10 +73,14 @@
       "model": "gemini-3.5-flash-lite",
       "vision": true,
       "json_mode": true,
-      "rank": 20,
+      "rank": 30,
       "timeout": 40,
       "retry_with": "mistral_small",
-      "note": { "ar": "أسرع وأخف", "en": "Faster and lighter", "fr": "Plus rapide et plus léger" }
+      "note": {
+        "ar": "أسرع وأخف",
+        "en": "Faster and lighter",
+        "fr": "Plus rapide et plus léger"
+      }
     },
     "mistral_small": {
       "provider": "mistral",
@@ -62,9 +88,13 @@
       "model": "mistral-small-latest",
       "vision": true,
       "json_mode": true,
-      "rank": 30,
+      "rank": 40,
       "timeout": 45,
-      "note": { "ar": "بديل مستقر", "en": "Stable alternative", "fr": "Alternative stable" }
+      "note": {
+        "ar": "بديل مستقر",
+        "en": "Stable alternative",
+        "fr": "Alternative stable"
+      }
     },
     "mistral_ministral_14b": {
       "provider": "mistral",
@@ -72,21 +102,13 @@
       "model": "ministral-14b-latest",
       "vision": true,
       "json_mode": true,
-      "rank": 40,
-      "timeout": 45,
-      "note": { "ar": "بديل ثانٍ من Mistral", "en": "Second Mistral alternative", "fr": "Deuxième alternative de Mistral" }
-    },
-    "groq_qwen": {
-      "provider": "groq",
-      "label": "Qwen 3.8 (Groq)",
-      "model": "qwen/qwen3.8-27b",
-      "vision": true,
-      "json_mode": true,
       "rank": 50,
-      "timeout": 30,
-      "max_tokens": 4096,
-      "retry_with": "gemini_flash_lite",
-      "note": { "ar": "سريع جداً", "en": "Very fast", "fr": "Très rapide" }
+      "timeout": 45,
+      "note": {
+        "ar": "بديل ثانٍ من Mistral",
+        "en": "Second Mistral alternative",
+        "fr": "Deuxième alternative de Mistral"
+      }
     },
     "openrouter_gemma": {
       "provider": "openrouter",
@@ -97,7 +119,11 @@
       "rank": 60,
       "timeout": 60,
       "max_tokens": 4096,
-      "note": { "ar": "مجاني، قد يتغير اسمه", "en": "Free, its name may change", "fr": "Gratuit, son nom peut changer" }
+      "note": {
+        "ar": "مجاني، قد يتغير اسمه",
+        "en": "Free, its name may change",
+        "fr": "Gratuit, son nom peut changer"
+      }
     }
   }
 }
