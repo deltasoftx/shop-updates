@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "version": 1,
+  "updated": "2026-12-16",
+  "providers": {
+    "gemini": {
+      "label": "Google Gemini",
+      "driver": "gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "vertex_url": "https://aiplatform.googleapis.com/v1/publishers/google",
+      "keys_url": "https://aistudio.google.com/app/apikey"
+    },
+    "mistral": {
+      "label": "Mistral AI",
+      "driver": "openai_compat",
+      "base_url": "https://api.mistral.ai/v1",
+      "image_format": "string",
+      "keys_url": "https://console.mistral.ai/api-keys"
+    },
+    "groq": {
+      "label": "Groq",
+      "driver": "openai_compat",
+      "base_url": "https://api.groq.com/openai/v1",
+      "image_format": "object",
+      "keys_url": "https://console.groq.com/keys"
+    },
+    "openrouter": {
+      "label": "OpenRouter",
+      "driver": "openai_compat",
+      "base_url": "https://openrouter.ai/api/v1",
+      "image_format": "object",
+      "headers": ["X-Title: Delta Phone"],
+      "keys_url": "https://openrouter.ai/keys"
+    }
+  },
+  "models": {
+    "gemini_flash": {
+      "provider": "gemini",
+      "label": "Gemini Flash",
+      "model": "gemini-3.8-flash",
+      "vision": true,
+      "json_mode": true,
+      "rank": 10,
+      "timeout": 45,
+      "retry_with": "gemini_flash_lite",
+      "note": { "ar": "الأدق في قراءة الصور", "en": "Most accurate at reading images", "fr": "Le plus précis pour lire les images" }
+    },
+    "gemini_flash_lite": {
+      "provider": "gemini",
+      "label": "Gemini Flash-Lite",
+      "model": "gemini-3.5-flash-lite",
+      "vision": true,
+      "json_mode": true,
+      "rank": 20,
+      "timeout": 40,
+      "retry_with": "mistral_small",
+      "note": { "ar": "أسرع وأخف", "en": "Faster and lighter", "fr": "Plus rapide et plus léger" }
+    },
+    "mistral_small": {
+      "provider": "mistral",
+      "label": "Mistral Small",
+      "model": "mistral-small-latest",
+      "vision": true,
+      "json_mode": true,
+      "rank": 30,
+      "timeout": 45,
+      "note": { "ar": "بديل مستقر", "en": "Stable alternative", "fr": "Alternative stable" }
+    },
+    "mistral_ministral_14b": {
+      "provider": "mistral",
+      "label": "Ministral 14B",
+      "model": "ministral-14b-latest",
+      "vision": true,
+      "json_mode": true,
+      "rank": 40,
+      "timeout": 45,
+      "note": { "ar": "بديل ثانٍ من Mistral", "en": "Second Mistral alternative", "fr": "Deuxième alternative de Mistral" }
+    },
+    "groq_qwen": {
+      "provider": "groq",
+      "label": "Qwen 3.8 (Groq)",
+      "model": "qwen/qwen3.8-27b",
+      "vision": true,
+      "json_mode": true,
+      "rank": 50,
+      "timeout": 30,
+      "max_tokens": 4096,
+      "retry_with": "gemini_flash_lite",
+      "note": { "ar": "سريع جداً", "en": "Very fast", "fr": "Très rapide" }
+    },
+    "openrouter_gemma": {
+      "provider": "openrouter",
+      "label": "Gemma 3 (OpenRouter)",
+      "model": "google/gemma-3-27b-it:free",
+      "vision": true,
+      "json_mode": false,
+      "rank": 60,
+      "timeout": 60,
+      "max_tokens": 4096,
+      "note": { "ar": "مجاني، قد يتغير اسمه", "en": "Free, its name may change", "fr": "Gratuit, son nom peut changer" }
+    }
+  }
+}
